@@ -1,0 +1,12 @@
+{
+  "appId": "com.seuusuario.minhasfinancas",
+  "appName": "Minhas Finanças",
+  "webDir": "./",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_notification",
+      "iconColor": "#488AFF"
+    }
+  }
+}

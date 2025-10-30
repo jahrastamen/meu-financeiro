@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minhas Finanças</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .catch(err => console.warn('SW registration failed:', err));
+    }
+  </script>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>💳 Minhas Finanças</h1>
+      <div class="header-right">
+        <button id="btn-request-notif" title="Permitir notificações">🔔 Notificações</button>
+        <button id="btn-install" style="display:none">➕ Instalar</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="dashboard">
+        <div class="card">
+          <h3>Saldo Previsto</h3>
+          <p class="big" id="saldo">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Total a Receber</h3>
+          <p id="total-receber">R$ 0,00</p>
+        </div>
+        <div class="card">
+          <h3>Total a Pagar</h3>
+          <p id="total-pagar">R$ 0,00</p>
+        </div>
+      </section>
+
+      <section class="forms">
+        <div class="form-card">
+          <h2>Adicionar / Editar entrada (a receber)</h2>
+          <input id="rec-descr" placeholder="Descrição" />
+          <input id="rec-valor" type="number" step="0.01" placeholder="Valor (R$)" />
+          <input id="rec-data" type="date" />
+          <select id="rec-recorrencia">
+            <option value="none">Recorrência: nenhuma</option>
+            <option value="monthly">Recorrente: mensal</option>
+            <option value="yearly">Recorrente: anual</option>
+            <option value="installment">Parcelado</option>
+          </select>
+          <input id="rec-installments" type="number" min="2" placeholder="Número de parcelas (se parcelado)" style="display:none" />
+          <div style="display:flex;gap:8px">
+            <button id="btn-add-receber">Adicionar Receber</button>
+            <button id="btn-update-receber" style="display:none">Salvar Alteração</button>
+            <button id="btn-cancel-edit-rec" style="display:none">Cancelar</button>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h2>Adicionar / Editar conta (a pagar)</h2>
+          <input id="pag-descr" placeholder="Descrição" />
+          <input id="pag-valor" type="number" step="0.01" placeholder="Valor (R$)" />
+          <input id="pag-data" type="date" />
+          <select id="pag-recorrencia">
+            <option value="none">Recorrência: nenhuma</option>
+            <option value="monthly">Recorrente: mensal</option>
+            <option value="yearly">Recorrente: anual</option>
+            <option value="installment">Parcelado</option>
+          </select>
+          <input id="pag-installments" type="number" min="2" placeholder="Número de parcelas (se parcelado)" style="display:none" />
+          <div style="display:flex;gap:8px">
+            <button id="btn-add-pagar">Adicionar Pagar</button>
+            <button id="btn-update-pagar" style="display:none">Salvar Alteração</button>
+            <button id="btn-cancel-edit-pag" style="display:none">Cancelar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="lists">
+        <div class="list-card">
+          <h2>A Receber</h2>
+          <ul id="lista-receber"></ul>
+        </div>
+
+        <div class="list-card">
+          <h2>A Pagar</h2>
+          <ul id="lista-pagar"></ul>
+        </div>
+      </section>
+
+      <section class="lists">
+        <div class="list-card">
+          <h2>Histórico (Recebido/Pago)</h2>
+          <ul id="lista-historico"></ul>
+        </div>
+
+        <div class="list-card">
+          <h2>Exportar / Importar</h2>
+          <p class="small">Backup dos dados locais (JSON)</p>
+          <button id="btn-export">Exportar backup (.json)</button>
+          <input type="file" id="file-import" accept=".json" />
+        </div>
+      </section>
+
+      <section id="alerts-area"></section>
+    </main>
+
+    <footer>
+      <small>Salvo localmente no dispositivo • PWA offline</small>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
